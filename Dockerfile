@@ -9,6 +9,8 @@ WORKDIR /app/AzurLaneAutoScript
 COPY start_alas.sh /start_alas.sh
 
 RUN <<EOF
+#!/bin/bash
+
 # 设置环境变量，避免交互式安装
 export DEBIAN_FRONTEND=noninteractive
 
