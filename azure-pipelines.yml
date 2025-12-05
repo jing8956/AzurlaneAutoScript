@@ -23,5 +23,4 @@ stages:
     - task: CmdLine@2
       displayName: Docker Buildx
       inputs:
-        workingDirectory: $(dockerfileContext)
         script: docker buildx build --platform linux/arm64 --output=type=registry -t $(repository):$(tag) .
