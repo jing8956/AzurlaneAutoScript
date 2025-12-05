@@ -6,7 +6,7 @@ ENV TZ=Asia/Shanghai
 WORKDIR /app/AzurLaneAutoScript
 
 # 复制文件
-COPY start_alas.sh /start_alas.sh
+COPY --link start_alas.sh /start_alas.sh
 
 RUN <<EOF
 #!/bin/bash
