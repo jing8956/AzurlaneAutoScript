@@ -36,7 +36,7 @@ cd ffmpeg-6.0.1
     --enable-libmp3lame --enable-libvorbis --enable-libx264 \
     --enable-nonfree
 make -j$(nproc)
-sudo make install
+make install
 cd ..
 
 ffmpeg -version
