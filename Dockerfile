@@ -48,6 +48,7 @@ apt-get clean && rm -rf /var/lib/apt/lists/*
 EOF
 
 FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
+ARG BUILDPLATFORM
 
 ENV TZ=Asia/Shanghai
 
