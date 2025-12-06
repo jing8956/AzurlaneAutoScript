@@ -23,7 +23,7 @@ sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 
 # pyAV 需要限制 ffmpeg dev 库最高为 6
 FFMPEG_PACKAGE_VERSION=7:6.1.1-3
-sudo apt-get install -y --no-install-recommends \
+apt-get install -y --no-install-recommends \
     libavformat-dev=$FFMPEG_PACKAGE_VERSION \
 	libavcodec-dev=$FFMPEG_PACKAGE_VERSION \
 	libavdevice-dev=$FFMPEG_PACKAGE_VERSION \
