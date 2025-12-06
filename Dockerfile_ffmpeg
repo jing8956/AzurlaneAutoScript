@@ -1,7 +1,5 @@
 FROM --platform=$BUILDPLATFORM debian:trixie-slim
 
-ENV PATH="$HOME/bin:$PATH"
-
 RUN <<EOF
 #!/bin/bash
 
@@ -11,18 +9,18 @@ apt-get install -y --no-install-recommends \
     autoconf automake build-essential cmake git-core libass-dev \
     libfreetype6-dev libgnutls28-dev libmp3lame-dev libtool \
     libvorbis-dev pkg-config texinfo wget yasm zlib1g-dev \
-    libunistring-dev
+    libunistring-dev libx264-dev
 
 wget -O ffmpeg-6.0.1.tar.gz https://ffmpeg.org/releases/ffmpeg-6.0.1.tar.gz
 tar -xzvf ffmpeg-6.0.1.tar.gz
 cd ffmpeg-6.0.1
 ./configure --prefix=/usr/local \
-    --bindir="$HOME/bin" \
-    --enable-libass --enable-libfreetype \
-    --enable-libmp3lame --enable-libvorbis \
-    --enable-nonfree
+    --enable-gpl --enable-libass --enable-libfreetype \
+    --enable-libmp3lame --enable-libvorbis --enable-libx264 \
+    --enable-nonfree --enable-shared
 make -j$(nproc)
 make install
+cd ..
 
 ls $HOME/bin
 ffmpeg -version
