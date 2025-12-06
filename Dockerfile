@@ -1,4 +1,52 @@
-# FROM --platform=$BUILDPLATFORM docker.io/jing8956/ffmpeg:6.0.1-slim-trixie AS ffmpeg
+FROM --platform=$BUILDPLATFORM rush:1.91.1-slim-bookworm AS maa
+
+RUN <<EOF
+#!/bin/bash
+
+set -e
+
+if [[ "$BUILDPLATFORM" == "linux/amd64" ]]; then
+    MAA_ARCH = "x64"
+elif [[ "$BUILDPLATFORM" == "linux/arm64" ]]; then
+    MAA_ARCH = "arm64"
+else
+    echo "Unknown BUILDPLATFORM '$BUILDPLATFORM'."
+    exit 1
+fi
+
+echo "The MAA_ARCH is '$MAA_ARCH'"
+
+apt-get update
+apt-get install -y --no-install-recommends \
+    git cmake
+
+git clone --depth 1 --branch v5.28.4 --single-branch --recurse-submodules \
+    https://github.com/MaaAssistantArknights/MaaAssistantArknights.git
+
+python tools/maadeps-download.py $MAA_ARCH-linux
+
+mkdir -p build
+cmake -B build \
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DINSTALL_RESOURCE=ON \
+    -DINSTALL_PYTHON=ON \
+    -DCMAKE_TOOLCHAIN_FILE=src/MaaUtils/MaaDeps/cmake/maa-$MAA_ARCH-linux-toolchain.cmake
+cmake --build build --config RelWithDebInfo --parallel 2
+
+mkdir /maa
+mkdir -p install
+cmake --install build --prefix install --config RelWithDebInfo
+
+mv install/* /maa/
+
+# Build CLI
+cd src/maa-cli
+cargo build --release --locked --package maa-cli --features vendored-openssl
+mv target/$CARGO_BUILD_TARGET/release/maa /maa/
+
+apt-get clean && rm -rf /var/lib/apt/lists/*
+EOF
+
 FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
 
 ENV TZ=Asia/Shanghai
@@ -6,8 +54,7 @@ ENV TZ=Asia/Shanghai
 # 定义 AzurLaneAutoScript 目录
 WORKDIR /app/AzurLaneAutoScript
 
-# pyAV 需要限制 ffmpeg dev 库最高为 6
-# COPY --from=ffmpeg $HOME/bin /bin
+COPY --link --from=maa /maa/. /maa/
 
 RUN <<EOF
 #!/bin/bash
