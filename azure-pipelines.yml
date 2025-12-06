@@ -40,5 +40,5 @@ stages:
       displayName: Docker Buildx build $(repository):$(tag)
       inputs:
         script: |
-          docker buildx build --platform linux/amd64 --output=type=registry \
+          docker buildx build --platform linux/amd64,linux/arm64,linux/arm64/v8 --output=type=registry \
               -f Dockerfile -t $(repository):$(tag) .
