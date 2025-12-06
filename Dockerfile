@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM rush:1.91.1-slim-bookworm AS maa
+FROM --platform=$BUILDPLATFORM rust:1.91.1-slim-bookworm AS maa
 
 RUN <<EOF
 #!/bin/bash
