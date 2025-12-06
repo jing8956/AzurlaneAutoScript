@@ -1,5 +1,5 @@
 # FROM --platform=$BUILDPLATFORM docker.io/jing8956/ffmpeg:6.0.1-slim-trixie AS ffmpeg
-FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-trixie
+FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
 
 ENV TZ=Asia/Shanghai
 
@@ -29,22 +29,8 @@ sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 
 # pyAv 10.0.0 需要限制 ffmpeg<=5
 apt-get install -y --no-install-recommends \
-    autoconf automake build-essential cmake git-core libass-dev \
-    libfreetype6-dev libgnutls28-dev libmp3lame-dev libtool \
-    libvorbis-dev pkg-config texinfo wget yasm zlib1g-dev \
-    libunistring-dev libx264-dev
-
-wget -O ffmpeg-5.0.3.tar.gz https://ffmpeg.org/releases/ffmpeg-5.0.3.tar.gz
-tar -xzvf ffmpeg-5.0.3.tar.gz
-rm ffmpeg-5.0.3.tar.gz
-cd ffmpeg-5.0.3
-./configure --prefix=/usr/local \
-    --enable-gpl --enable-libass --enable-libfreetype \
-    --enable-libmp3lame --enable-libvorbis --enable-libx264 \
-    --enable-nonfree --enable-shared --disable-static
-make -j$(nproc)
-make install
-cd ..
+    libavformat-dev libavcodec-dev libavdevice-dev \
+    libavutil-dev libswscale-dev libswresample-dev libavfilter-dev
 
 # pyAv 10.0.0 需要限制 cython<3.0
 # https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1751466899
