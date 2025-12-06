@@ -9,10 +9,10 @@ set -e
 
 echo "I am running on $BUILDPLATFORM, building for $TARGETPLATFORM"
 
-if [[ "$BUILDPLATFORM" == "linux/amd64" ]]; then
-    MAA_ARCH = "x64"
-elif [[ "$BUILDPLATFORM" == "linux/arm64" ]]; then
-    MAA_ARCH = "arm64"
+if [[ "$TARGETPLATFORM" == "linux/amd64" ]]; then
+    MAA_ARCH="x64"
+elif [[ "$TARGETPLATFORM" == "linux/arm64" ]]; then
+    MAA_ARCH="arm64"
 else
     exit 1
 fi
