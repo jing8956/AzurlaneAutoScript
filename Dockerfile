@@ -1,4 +1,4 @@
-FROM docker.io/jing8956/python:3.7.17-slim-trixie
+FROM docker.io/jing8956/python@sha256:253d3f58210c9cddbe7845dd1a7c4d2144a315333ebbfca4bcb0c880f95ca106
 
 ENV TZ=Asia/Shanghai
 
