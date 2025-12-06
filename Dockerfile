@@ -11,7 +11,6 @@ RUN <<EOF
 # 更新软件并安装基础工具
 apt-get update
 apt-get install -y --no-install-recommends \
-	software-properties-common \
 	build-essential \
 	wget curl git gnupg \
 	adb libgomp1 \
