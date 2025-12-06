@@ -62,7 +62,7 @@ grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
 pip install --no-cache-dir -r /tmp/requirements_no_av.txt
 
 # pip 清理
-rm -r ~/.cache/pip
+rm -r ~/.cache
 rm -r /tmp/*
 
 # Apt-Get 清理
@@ -71,7 +71,10 @@ EOF
 
 # 安装 MaaCore 及资源
 COPY --link --from=maa-cli /maa/. /maa/
-RUN /maa/maa install
+RUN <<EOF
+/maa/maa install
+rm -r ~/.cache
+EOF
 
 # 准备容器启动脚本
 COPY --link start_alas.sh /start_alas.sh
