@@ -31,12 +31,17 @@ pip install --no-cache-dir --upgrade pip
 # pyAv 10.0.0 需要限制 cython<3.0
 # https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1642460904
 echo "cython<3.0" >> /tmp/constraint.txt
+export PIP_CONSTRAINT=constraint.txt
+pip install -v av --no-binary av
+
 # 安装 AzurLaneAutoScript 依赖
-pip install --no-cache-dir -c /tmp/constraint.txt -r /tmp/requirements.txt 
+grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
+pip install --no-cache-dir -r /tmp/requirements_no_av.txt
 
 # pip 清理
 rm /tmp/requirements.txt
-rm /tmp/constraint.txt 
+rm /tmp/constraint.txt
+rm /tmp/requirements_no_av.txt
 rm -r ~/.cache/pip
 
 # Apt-Get 清理
