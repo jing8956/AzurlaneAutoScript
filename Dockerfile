@@ -21,10 +21,12 @@ echo "The MAA_ARCH is '$MAA_ARCH'"
 
 apt-get update
 apt-get install -y --no-install-recommends \
-    git cmake
+    git cmake python
 
 git clone --depth 1 --branch v5.28.4 --single-branch --recurse-submodules \
     https://github.com/MaaAssistantArknights/MaaAssistantArknights.git
+	
+cd MaaAssistantArknights
 
 python tools/maadeps-download.py $MAA_ARCH-linux
 
