@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM docker.io/jing8956/ffmpeg:6.0.1-slim-trixie AS ffmpeg
+# FROM --platform=$BUILDPLATFORM docker.io/jing8956/ffmpeg:6.0.1-slim-trixie AS ffmpeg
 FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-trixie
 
 ENV TZ=Asia/Shanghai
@@ -7,7 +7,7 @@ ENV TZ=Asia/Shanghai
 WORKDIR /app/AzurLaneAutoScript
 
 # pyAV 需要限制 ffmpeg dev 库最高为 6
-COPY --from=ffmpeg $HOME/bin /bin
+# COPY --from=ffmpeg $HOME/bin /bin
 
 RUN <<EOF
 #!/bin/bash
