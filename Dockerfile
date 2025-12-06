@@ -18,7 +18,8 @@ cd MaaAssistantArknights/src/maa-cli
 cargo build --release --locked --package maa-cli --features core_installer
 mv target/$CARGO_BUILD_TARGET/release/maa /maa/
 
-apt-get clean && rm -rf /var/lib/apt/lists/*
+apt-get clean
+rm -rf /var/lib/apt/lists/*
 EOF
 
 FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
@@ -41,11 +42,7 @@ apt-get install -y --no-install-recommends \
 	adb libgomp1 \
 	openssh-client
 
-# 下载 AzurLaneAutoScript 依赖
-wget -O /tmp/requirements.txt https://github.com/LmeSzinc/AzurLaneAutoScript/raw/refs/heads/master/deploy/docker/requirements.txt
-sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
-sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
-
+    
 # pyAv 10.0.0 需要限制 ffmpeg<=5
 apt-get install -y --no-install-recommends \
     libavformat-dev libavcodec-dev libavdevice-dev \
@@ -57,7 +54,10 @@ echo "cython<3.0" >> /tmp/constraint.txt
 export PIP_CONSTRAINT=/tmp/constraint.txt
 pip install --no-cache-dir av==10.0.0
 
-# 安装 AzurLaneAutoScript 依赖
+# 安装 AzurLaneAutoScript 其他依赖
+wget -O /tmp/requirements.txt https://github.com/LmeSzinc/AzurLaneAutoScript/raw/refs/heads/master/deploy/docker/requirements.txt
+sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
+sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
 pip install --no-cache-dir -r /tmp/requirements_no_av.txt
 
@@ -66,18 +66,24 @@ rm -r ~/.cache
 rm -r /tmp/*
 
 # Apt-Get 清理
-apt-get clean && rm -rf /var/lib/apt/lists/*
+apt-get clean
+rm -rf /var/lib/apt/lists/*
 EOF
+
+COPY --link --from=maa-cli /maa/. /maa/
+COPY --link start_alas.sh /start_alas.sh
+
+RUN <<EOF
+#!/bin/bash
+
+set -e
 
 # 安装 MaaCore 及资源
-COPY --link --from=maa-cli /maa/. /maa/
-RUN <<EOF
 /maa/maa install
 rm -r ~/.cache
-EOF
 
 # 准备容器启动脚本
-COPY --link start_alas.sh /start_alas.sh
-RUN chmod +x /start_alas.sh
+chmod +x /start_alas.sh
+EOF
 
 CMD ["/bin/bash", "-c", "/start_alas.sh"]
