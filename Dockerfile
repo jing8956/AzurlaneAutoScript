@@ -1,5 +1,4 @@
-ARG BASE_IMAGE=debian:trixie-slim
-FROM --platform=$BUILDPLATFORM ${BASE_IMAGE}
+FROM --platform=$BUILDPLATFORM debian:trixie-slim
 
 ENV TZ=Asia/Shanghai
 
@@ -29,14 +28,12 @@ sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 
 # pyAv 10.0.0 需要限制 cython<3.0
 # https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1642460904
-echo "cython<3.0" >> /tmp/constraint.txt
-PIP_CONSTRAINT=/tmp/constraint.txt
-
+echo "cython<3.0" >> c.txt
 # 安装 AzurLaneAutoScript 依赖
-pip install --no-cache-dir -r /tmp/requirements.txt 
+PIP_CONSTRAINT=c.txt pip install --no-cache-dir -r /tmp/requirements.txt 
 
 # pip 清理
-rm /tmp/constraint.txt /tmp/requirements.txt
+rm c.txt /tmp/requirements.txt
 rm -r ~/.cache/pip
 
 # Apt-Get 清理

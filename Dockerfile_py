@@ -1,5 +1,4 @@
-ARG BASE_IMAGE=debian:trixie-slim
-FROM --platform=$BUILDPLATFORM ${BASE_IMAGE}
+FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-trixie
 
 # ensure local python is preferred over distribution python
 ENV PATH /usr/local/bin:$PATH
