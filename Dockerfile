@@ -22,7 +22,7 @@ sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
 sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 
 # pyAV 需要限制 ffmpeg dev 库最高为 6
-FFMPEG_PACKAGE_VERSION=7:6.1.1-3
+FFMPEG_PACKAGE_VERSION=7:6.0-6+b1
 apt-get install -y --no-install-recommends \
     libavformat-dev=$FFMPEG_PACKAGE_VERSION \
 	libavcodec-dev=$FFMPEG_PACKAGE_VERSION \
