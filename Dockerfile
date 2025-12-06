@@ -1,16 +1,19 @@
 FROM --platform=$BUILDPLATFORM rust:1.91.1-slim-bookworm AS maa
+ARG TARGETPLATFORM
+ARG BUILDPLATFORM
 
 RUN <<EOF
 #!/bin/bash
 
 set -e
 
+echo "I am running on $BUILDPLATFORM, building for $TARGETPLATFORM"
+
 if [[ "$BUILDPLATFORM" == "linux/amd64" ]]; then
     MAA_ARCH = "x64"
 elif [[ "$BUILDPLATFORM" == "linux/arm64" ]]; then
     MAA_ARCH = "arm64"
 else
-    echo "Unknown BUILDPLATFORM '$BUILDPLATFORM'."
     exit 1
 fi
 
@@ -48,7 +51,6 @@ apt-get clean && rm -rf /var/lib/apt/lists/*
 EOF
 
 FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
-ARG BUILDPLATFORM
 
 ENV TZ=Asia/Shanghai
 
