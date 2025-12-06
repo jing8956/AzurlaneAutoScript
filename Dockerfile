@@ -29,9 +29,9 @@ sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 pip install --no-cache-dir --upgrade pip
 
 # pyAv 10.0.0 需要限制 cython<3.0
-# https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1642460904
+# https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1751466899
 echo "cython<3.0" >> /tmp/constraint.txt
-export PIP_CONSTRAINT=constraint.txt
+export PIP_CONSTRAINT=/tmp/constraint.txt
 pip install -v av --no-binary av
 
 # 安装 AzurLaneAutoScript 依赖
