@@ -1,13 +1,10 @@
 FROM --platform=$BUILDPLATFORM rust:1.91.1-slim-bookworm AS maa
 ARG TARGETPLATFORM
-ARG BUILDPLATFORM
 
 RUN <<EOF
 #!/bin/bash
 
 set -e
-
-echo "I am running on $BUILDPLATFORM, building for $TARGETPLATFORM"
 
 if [[ "$TARGETPLATFORM" == "linux/amd64" ]]; then
     MAA_ARCH="x64"
@@ -17,15 +14,13 @@ else
     exit 1
 fi
 
-echo "The MAA_ARCH is '$MAA_ARCH'"
-
 apt-get update
 apt-get install -y --no-install-recommends \
-    git cmake python
+    git cmake python3
 
 git clone --depth 1 --branch v5.28.4 --single-branch --recurse-submodules \
     https://github.com/MaaAssistantArknights/MaaAssistantArknights.git
-	
+
 cd MaaAssistantArknights
 
 python tools/maadeps-download.py $MAA_ARCH-linux
