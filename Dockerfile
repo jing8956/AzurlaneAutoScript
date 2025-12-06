@@ -23,7 +23,7 @@ git clone --depth 1 --branch v5.28.4 --single-branch --recurse-submodules \
 
 cd MaaAssistantArknights
 
-python tools/maadeps-download.py $MAA_ARCH-linux
+python3 tools/maadeps-download.py $MAA_ARCH-linux
 
 mkdir -p build
 cmake -B build \
@@ -53,8 +53,6 @@ ENV TZ=Asia/Shanghai
 
 # 定义 AzurLaneAutoScript 目录
 WORKDIR /app/AzurLaneAutoScript
-
-COPY --link --from=maa /maa/. /maa/
 
 RUN <<EOF
 #!/bin/bash
@@ -101,6 +99,7 @@ apt-get clean && rm -rf /var/lib/apt/lists/*
 EOF
 
 # 复制文件
+COPY --link --from=maa /maa/. /maa/
 COPY --link start_alas.sh /start_alas.sh
 
 # 准备容器启动脚本
