@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM debian:trixie-slim
+FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-trixie
 
 ENV TZ=Asia/Shanghai
 
