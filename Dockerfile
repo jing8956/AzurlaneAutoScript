@@ -49,7 +49,8 @@ rm /tmp/requirements_no_av.txt
 rm -r ~/.cache/pip
 
 # Apt-Get 清理
-apt-get dist-clean
+# apt-get dist-clean
+apt-get clean && rm -rf /var/lib/apt/lists/*
 EOF
 
 # 复制文件
