@@ -73,8 +73,6 @@ rm -rf /var/lib/apt/lists/*
 EOF
 
 COPY --link --from=maa-cli /maa/. /maa/
-COPY --link start_alas.sh /start_alas.sh
-
 RUN <<EOF
 #!/bin/bash
 
@@ -83,9 +81,9 @@ set -e
 # 安装 MaaCore 及资源
 /maa/maa install
 rm -r ~/.cache
+EOF
 
 # 准备容器启动脚本
-chmod +x /start_alas.sh
-EOF
+COPY --link --chmod=755 start_alas.sh /start_alas.sh
 
 CMD ["/bin/bash", "-c", "/start_alas.sh"]
