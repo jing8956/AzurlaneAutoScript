@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:python:3.7.17-slim-trixie
+FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-trixie
 
 ENV TZ=Asia/Shanghai
 
