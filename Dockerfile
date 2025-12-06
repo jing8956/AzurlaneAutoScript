@@ -27,16 +27,16 @@ wget -O /tmp/requirements.txt https://github.com/LmeSzinc/AzurLaneAutoScript/raw
 sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
 sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 
-# pyAv 10.0.0 需要限制 ffmpeg<7.0
+# pyAv 10.0.0 需要限制 ffmpeg<=5
 apt-get install -y --no-install-recommends \
     autoconf automake build-essential cmake git-core libass-dev \
     libfreetype6-dev libgnutls28-dev libmp3lame-dev libtool \
     libvorbis-dev pkg-config texinfo wget yasm zlib1g-dev \
     libunistring-dev libx264-dev
 
-wget -O ffmpeg-6.0.1.tar.gz https://ffmpeg.org/releases/ffmpeg-6.0.1.tar.gz
-tar -xzvf ffmpeg-6.0.1.tar.gz
-cd ffmpeg-6.0.1
+wget -O ffmpeg-5.0.3.tar.gz https://ffmpeg.org/releases/ffmpeg-5.0.3.tar.gz
+tar -xzvf ffmpeg-5.0.3.tar.gz
+cd ffmpeg-5.0.3
 ./configure --prefix=/usr/local \
     --enable-gpl --enable-libass --enable-libfreetype \
     --enable-libmp3lame --enable-libvorbis --enable-libx264 \
