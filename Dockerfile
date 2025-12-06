@@ -12,6 +12,8 @@ COPY --from=ffmpeg $HOME/bin /bin
 RUN <<EOF
 #!/bin/bash
 
+set -e
+
 # 更新软件并安装基础工具
 apt-get update
 apt-get install -y --no-install-recommends \
