@@ -32,12 +32,12 @@ stages:
       displayName: Docker Buildx build arm64v8/python:3.7.17-slim-trixie 
       inputs:
         script: |
-          docker buildx build --platform linux/arm64 --output=type=docker \
-              -f Dockerfile_py -t arm64v8/python:3.7.17-slim-trixie .
-
-    - task: CmdLine@2
-      displayName: Docker Buildx build $(repository):$(tag)
-      inputs:
-        script: |
           docker buildx build --platform linux/arm64 --output=type=registry \
-              -f Dockerfile -t $(repository):$(tag) .
+              -f Dockerfile_py -t docker.io/jing8956/python:3.7.17-slim-trixie .
+
+    # - task: CmdLine@2
+    #   displayName: Docker Buildx build $(repository):$(tag)
+    #   inputs:
+    #     script: |
+    #       docker buildx build --platform linux/arm64 --output=type=registry \
+    #           -f Dockerfile -t $(repository):$(tag) .

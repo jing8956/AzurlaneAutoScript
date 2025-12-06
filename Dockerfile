@@ -1,4 +1,4 @@
-FROM arm64v8/python:3.7.17-slim-trixie
+FROM docker.io/jing8956/python:3.7.17-slim-trixie
 
 ENV TZ=Asia/Shanghai
 
