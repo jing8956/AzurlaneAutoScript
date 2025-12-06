@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM rust:1.91.1-slim-bookworm AS maa
+FROM --platform=$BUILDPLATFORM debian:trixie AS maa
 ARG TARGETPLATFORM
 
 RUN <<EOF
@@ -34,13 +34,30 @@ cmake -B build \
 cmake --build build --config RelWithDebInfo --parallel 2
 
 mkdir /maa
+
 mkdir -p install
 cmake --install build --prefix install --config RelWithDebInfo
-
 mv install/* /maa/
 
-# Build CLI
-cd src/maa-cli
+apt-get dist-clean
+EOF
+
+FROM --platform=$BUILDPLATFORM rust:1.91.1-bookworm AS maa-cli
+
+RUN <<EOF
+#!/bin/bash
+
+set -e
+
+apt-get update
+apt-get install -y --no-install-recommends git
+
+git clone --depth 1 --branch v5.28.4 --single-branch --recurse-submodules \
+    https://github.com/MaaAssistantArknights/MaaAssistantArknights.git
+
+mkdir /maa
+
+cd MaaAssistantArknights/src/maa-cli
 cargo build --release --locked --package maa-cli --features vendored-openssl
 mv target/$CARGO_BUILD_TARGET/release/maa /maa/
 
@@ -94,12 +111,12 @@ rm /tmp/requirements_no_av.txt
 rm -r ~/.cache/pip
 
 # Apt-Get 清理
-# apt-get dist-clean
 apt-get clean && rm -rf /var/lib/apt/lists/*
 EOF
 
 # 复制文件
 COPY --link --from=maa /maa/. /maa/
+COPY --link --from=maa-cli /maa/. /maa/
 COPY --link start_alas.sh /start_alas.sh
 
 # 准备容器启动脚本
