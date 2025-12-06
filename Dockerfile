@@ -55,14 +55,15 @@ apt-get install -y --no-install-recommends \
 # https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1751466899
 echo "cython<3.0" >> /tmp/constraint.txt
 export PIP_CONSTRAINT=/tmp/constraint.txt
+pip install --no-cache-dir av==10.0.0
 
 # 安装 AzurLaneAutoScript 依赖
-pip install --no-cache-dir -r /tmp/requirements.txt
+grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
+pip install --no-cache-dir -r /tmp/requirements_no_av.txt
 
 # pip 清理
-rm /tmp/requirements.txt
-rm /tmp/constraint.txt
 rm -r ~/.cache/pip
+rm -r /tmp/*
 
 # Apt-Get 清理
 apt-get clean && rm -rf /var/lib/apt/lists/*
