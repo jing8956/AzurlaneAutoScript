@@ -55,6 +55,10 @@ conda config --system --add channels conda-forge
 conda config --system --set channel_priority strict
 
 conda install -y mamba
+
+# Apt-Get 清理
+apt-get clean
+rm -rf /var/lib/apt/lists/
 EOF
 
 RUN <<EOF
@@ -75,6 +79,10 @@ grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
 pip install --no-cache-dir -r /tmp/requirements_no_av.txt 
 rm /tmp/requirements.txt /tmp/requirements_no_av.txt
 rm -r ~/.cache/pip
+
+# Apt-Get 清理
+apt-get clean
+rm -rf /var/lib/apt/lists/
 EOF
 
 # 复制文件
