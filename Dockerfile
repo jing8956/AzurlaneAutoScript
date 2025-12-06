@@ -37,6 +37,8 @@ cd ffmpeg-6.0.1
     --enable-nonfree
 make -j$(nproc)
 sudo make install
+cd ..
+
 ffmpeg -version
 
 # pyAv 10.0.0 需要限制 cython<3.0
