@@ -20,6 +20,17 @@ stages:
         containerRegistry: 'DockerHub'
         command: 'login'
 
+    - task: Cache@2
+      displayName: Cache task
+      inputs:
+        key: 'docker | "$(Agent.OS)" | cache'        ## A unique identifier for the cache
+        path: $(Pipeline.Workspace)/docker           ## Path of the folder or file that you want to cache
+        cacheHitVar: CACHE_RESTORED                  ## Variable to set to 'true' when the cache is restored
+      
+    - script: docker load -i $(Pipeline.Workspace)/docker/cache.tar 
+      displayName: Docker restore
+      condition: and(not(canceled()), eq(variables.CACHE_RESTORED, 'true'))
+
     - task: CmdLine@2
       displayName: Docker Buildx
       inputs:
@@ -28,3 +39,9 @@ stages:
           docker buildx create --name mybuilder --use
           docker buildx inspect --bootstrap
           docker buildx build --platform linux/arm64 --output=type=registry -t $(repository):$(tag) .
+
+    - script: |
+        mkdir -p $(Pipeline.Workspace)/docker
+        docker save -o $(Pipeline.Workspace)/docker/cache.tar $(repository):$(tag)
+      displayName: Docker save
+      condition: and(not(canceled()), not(failed()), ne(variables.CACHE_RESTORED, 'true'))
