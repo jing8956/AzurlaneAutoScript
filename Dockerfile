@@ -26,14 +26,17 @@ wget -O /tmp/requirements.txt https://github.com/LmeSzinc/AzurLaneAutoScript/raw
 sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
 sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 
+pip install --no-cache-dir --upgrade pip
+
 # pyAv 10.0.0 需要限制 cython<3.0
 # https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1642460904
-echo "cython<3.0" >> c.txt
+echo "cython<3.0" >> /tmp/constraint.txt
 # 安装 AzurLaneAutoScript 依赖
-PIP_CONSTRAINT=c.txt pip install --no-cache-dir -r /tmp/requirements.txt 
+pip install --no-cache-dir -c /tmp/constraint.txt -r /tmp/requirements.txt 
 
 # pip 清理
-rm c.txt /tmp/requirements.txt
+rm /tmp/requirements.txt
+rm /tmp/constraint.txt 
 rm -r ~/.cache/pip
 
 # Apt-Get 清理
