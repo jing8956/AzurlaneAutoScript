@@ -31,7 +31,7 @@ apt install -y --no-install-recommends \
 wget -O ffmpeg-6.0.1.tar.gz https://ffmpeg.org/releases/ffmpeg-6.0.1.tar.gz
 tar -xzvf ffmpeg-6.0.1.tar.gz
 cd ffmpeg-6.0.1
-/configure --prefix=/usr/local \
+./configure --prefix=/usr/local \
     --enable-gpl --enable-libass --enable-libfreetype \
     --enable-libmp3lame --enable-libvorbis --enable-libx264 \
     --enable-nonfree
