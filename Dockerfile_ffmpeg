@@ -5,6 +5,7 @@ RUN <<EOF
 
 apt-get update
 apt-get install -y --no-install-recommends \
+    ca-certificates \
     autoconf automake build-essential cmake git-core libass-dev \
     libfreetype6-dev libgnutls28-dev libmp3lame-dev libtool \
     libvorbis-dev pkg-config texinfo wget yasm zlib1g-dev \
