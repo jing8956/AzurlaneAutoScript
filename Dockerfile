@@ -40,7 +40,7 @@ cd ffmpeg-6.0.1
 ./configure --prefix=/usr/local \
     --enable-gpl --enable-libass --enable-libfreetype \
     --enable-libmp3lame --enable-libvorbis --enable-libx264 \
-    --enable-nonfree --enable-shared
+    --enable-nonfree --enable-shared --disable-static
 make -j$(nproc)
 make install
 cd ..
