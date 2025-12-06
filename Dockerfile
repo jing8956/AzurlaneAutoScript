@@ -36,6 +36,7 @@ apt-get install -y --no-install-recommends \
 
 wget -O ffmpeg-5.0.3.tar.gz https://ffmpeg.org/releases/ffmpeg-5.0.3.tar.gz
 tar -xzvf ffmpeg-5.0.3.tar.gz
+rm ffmpeg-5.0.3.tar.gz
 cd ffmpeg-5.0.3
 ./configure --prefix=/usr/local \
     --enable-gpl --enable-libass --enable-libfreetype \
