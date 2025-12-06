@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-trixie
+FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-sid
 
 ENV TZ=Asia/Shanghai
 
@@ -21,7 +21,16 @@ wget -O /tmp/requirements.txt https://github.com/LmeSzinc/AzurLaneAutoScript/raw
 sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
 sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 
-pip install --no-cache-dir --upgrade pip
+# pyAV 需要限制 ffmpeg dev 库最高为 6
+FFMPEG_PACKAGE_VERSION=7:6.1.1-3
+sudo apt-get install -y --no-install-recommends \
+    libavformat-dev=$FFMPEG_PACKAGE_VERSION \
+	libavcodec-dev=$FFMPEG_PACKAGE_VERSION \
+	libavdevice-dev=$FFMPEG_PACKAGE_VERSION \
+    libavutil-dev=$FFMPEG_PACKAGE_VERSION \
+	libswscale-dev=$FFMPEG_PACKAGE_VERSION \
+	libswresample-dev=$FFMPEG_PACKAGE_VERSION \
+	libavfilter-dev=$FFMPEG_PACKAGE_VERSION
 
 # pyAv 10.0.0 需要限制 cython<3.0
 # https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1751466899
