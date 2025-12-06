@@ -1,4 +1,4 @@
-FROM arm64v8/debian:trixie-slim
+FROM --platform=$BUILDPLATFORM debian:trixie-slim
 
 # ensure local python is preferred over distribution python
 ENV PATH /usr/local/bin:$PATH

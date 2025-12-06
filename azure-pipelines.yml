@@ -12,6 +12,10 @@ stages:
   - job: BuildAndPush
     timeoutInMinutes: "0"
     displayName: Build and push
+    strategy:
+      matrix:
+        x64: { platform: "linux/amd64" }
+        arm64: { platform: "linux/arm64" }
     pool:
       vmImage: ubuntu-latest
     steps:
@@ -23,6 +27,7 @@ stages:
 
     - task: CmdLine@2
       displayName: Docker Buildx create mybuilder
+      condition: "eq(variables['platform'], 'linux/arm64')"
       inputs:
         script: |
           docker run --privileged --rm tonistiigi/binfmt --install all
@@ -33,7 +38,7 @@ stages:
       displayName: Docker Buildx build jing8956/python:3.7.17-slim-trixie 
       inputs:
         script: |
-          docker buildx build --platform linux/arm64 --output=type=registry \
+          docker buildx build --platform $(platform) --output=type=registry \
               -f Dockerfile_py -t docker.io/jing8956/python:3.7.17-slim-trixie .
 
     # - task: CmdLine@2
