@@ -42,16 +42,18 @@ apt-get install -y --no-install-recommends \
 	adb libgomp1 \
 	openssh-client
 
-    
 # pyAv 10.0.0 需要限制 ffmpeg<=5
 apt-get install -y --no-install-recommends \
     libavformat-dev libavcodec-dev libavdevice-dev \
     libavutil-dev libswscale-dev libswresample-dev libavfilter-dev
-
+    
 # pyAv 10.0.0 需要限制 cython<3.0
 # https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1751466899
 echo "cython<3.0" >> /tmp/constraint.txt
 export PIP_CONSTRAINT=/tmp/constraint.txt
+
+# 安装 pyAV
+# 必须单独安装，和 requirements.txt 一起安装会报错。
 pip install --no-cache-dir av==10.0.0
 
 # 安装 AzurLaneAutoScript 其他依赖
