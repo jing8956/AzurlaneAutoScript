@@ -1,4 +1,4 @@
-FROM docker.io/jing8956/python@sha256:253d3f58210c9cddbe7845dd1a7c4d2144a315333ebbfca4bcb0c880f95ca106
+FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:python:3.7.17-slim-trixie
 
 ENV TZ=Asia/Shanghai
 
@@ -7,6 +7,16 @@ WORKDIR /app/AzurLaneAutoScript
 
 RUN <<EOF
 #!/bin/bash
+
+# 更新软件并安装基础工具
+apt-get update
+apt-get install -y --no-install-recommends \
+	software-properties-common \
+	build-essential \
+	wget curl git gnupg \
+	adb libgomp1 \
+	openssh-client
+
 # 下载 AzurLaneAutoScript 依赖
 wget -O /tmp/requirements.txt https://github.com/LmeSzinc/AzurLaneAutoScript/raw/refs/heads/master/deploy/docker/requirements.txt
 sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
