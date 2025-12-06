@@ -10,6 +10,7 @@ stages:
   displayName: Build and push image
   jobs:
   - job: BuildAndPush
+    timeoutInMinutes: "0"
     displayName: Build and push
     pool:
       vmImage: ubuntu-latest
@@ -29,7 +30,7 @@ stages:
           docker buildx inspect --bootstrap
 
     - task: CmdLine@2
-      displayName: Docker Buildx build arm64v8/python:3.7.17-slim-trixie 
+      displayName: Docker Buildx build jing8956/python:3.7.17-slim-trixie 
       inputs:
         script: |
           docker buildx build --platform linux/arm64 --output=type=registry \
