@@ -39,6 +39,10 @@ sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
 sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 
 # 安装 AzurLaneAutoScript 依赖
+# Install other pip dependencies (skip av)
+grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
+pip install --no-cache-dir -r /tmp/requirements_no_av.txt 
+
 # 单独安装 pyAV
 # pyAV 依赖的 ffmpeg 库
 # https://pyav.org/docs/stable/overview/installation.html#bring-your-own-ffmpeg
@@ -48,11 +52,8 @@ apt-get install -y --no-install-recommends \
 # Install PyAV according to requirements.txt
 AV_VERSION=$(grep -E '^av==' /tmp/requirements.txt | cut -d '=' -f 3)
 echo "Installing av == $AV_VERSION"
-pip install av==$AV_VERSION --no-binary av
+pip install --no-cache-dir av==$AV_VERSION --no-binary av
 
-# Install other pip dependencies (skip av)
-grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
-pip install --no-cache-dir -r /tmp/requirements_no_av.txt 
 rm /tmp/requirements.txt /tmp/requirements_no_av.txt
 rm -r ~/.cache/pip
 
