@@ -62,6 +62,8 @@ rm -rf /var/lib/apt/lists/
 EOF
 
 RUN <<EOF
+#!/bin/bash
+
 # 下载 AzurLaneAutoScript 依赖
 wget -O /tmp/requirements.txt https://github.com/LmeSzinc/AzurLaneAutoScript/raw/refs/heads/master/deploy/docker/requirements.txt
 sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
