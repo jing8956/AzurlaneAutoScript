@@ -16,7 +16,9 @@ fi
 
 apt-get update
 apt-get install -y --no-install-recommends \
-    ca-certificates git cmake python3
+    ca-certificates \
+    autoconf automake build-essential cmake gcc gnupg \
+    git python3
 
 git clone --depth 1 --branch v5.28.4 --single-branch --recurse-submodules \
     https://github.com/MaaAssistantArknights/MaaAssistantArknights.git
