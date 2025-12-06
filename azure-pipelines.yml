@@ -14,6 +14,16 @@ stages:
     displayName: Build and push
     pool:
       vmImage: ubuntu-latest
+    strategy:
+      matrix:
+        x64_arm64:
+          baseImage: debian:trixie-slim
+          tag: docker.io/jing8956/python:3.7.17-slim-trixie
+          platform: linux/amd64,linux/arm64
+        arm64v8:
+          baseImage: arm64v8/debian:trixie-slim
+          tag: docker.io/jing8956/python-arm64v8:3.7.17-slim-trixie
+          platform: linux/arm64/v8
     steps:
     - task: Docker@2
       displayName: Docker login
@@ -29,16 +39,17 @@ stages:
           docker buildx create --name mybuilder --use
           docker buildx inspect --bootstrap
 
-    # - task: CmdLine@2
-    #   displayName: Docker Buildx build jing8956/python:3.7.17-slim-trixie 
-    #   inputs:
-    #     script: |
-    #       docker buildx build --platform linux/amd64,linux/arm64,linux/arm64/v8 --output=type=registry \
-    #           -f Dockerfile_py -t docker.io/jing8956/python:3.7.17-slim-trixie .
-
     - task: CmdLine@2
-      displayName: Docker Buildx build $(repository):$(tag)
+      displayName: Docker Buildx build jing8956/python:3.7.17-slim-trixie 
       inputs:
         script: |
-          docker buildx build --platform linux/amd64,linux/arm64,linux/arm64/v8 --output=type=registry \
-              -f Dockerfile -t $(repository):$(tag) .
+          docker buildx build --platform $(platform) --output=type=registry \
+            --build-arg BASE_IMAGE=$(baseImage) \
+            -f Dockerfile_py -t $(tag) .
+
+    # - task: CmdLine@2
+    #   displayName: Docker Buildx build $(repository):$(tag)
+    #   inputs:
+    #     script: |
+    #       docker buildx build --platform linux/amd64,linux/arm64 --output=type=registry \
+    #           -f Dockerfile -t $(repository):$(tag) .

@@ -1,4 +1,5 @@
-FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-trixie
+ARG BASE_IMAGE=debian:trixie-slim
+FROM --platform=$BUILDPLATFORM ${BASE_IMAGE}
 
 ENV TZ=Asia/Shanghai
 
