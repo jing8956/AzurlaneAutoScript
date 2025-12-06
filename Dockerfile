@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-sid
+FROM --platform=$BUILDPLATFORM docker.io/jing8956/python:3.7.17-slim-trixie
 
 ENV TZ=Asia/Shanghai
 
@@ -22,15 +22,22 @@ sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
 sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 
 # pyAV 需要限制 ffmpeg dev 库最高为 6
-FFMPEG_PACKAGE_VERSION=7:6.0-6+b1
-apt-get install -y --no-install-recommends \
-    libavformat-dev=$FFMPEG_PACKAGE_VERSION \
-	libavcodec-dev=$FFMPEG_PACKAGE_VERSION \
-	libavdevice-dev=$FFMPEG_PACKAGE_VERSION \
-    libavutil-dev=$FFMPEG_PACKAGE_VERSION \
-	libswscale-dev=$FFMPEG_PACKAGE_VERSION \
-	libswresample-dev=$FFMPEG_PACKAGE_VERSION \
-	libavfilter-dev=$FFMPEG_PACKAGE_VERSION
+apt install -y --no-install-recommends \
+    autoconf automake build-essential cmake git-core libass-dev \
+    libfreetype6-dev libgnutls28-dev libmp3lame-dev libtool \
+    libvorbis-dev pkg-config texinfo wget yasm zlib1g-dev \
+    libunistring-dev libx264-dev
+
+wget -O ffmpeg-6.0.1.tar.gz https://ffmpeg.org/releases/ffmpeg-6.0.1.tar.gz
+tar -xzvf ffmpeg-6.0.1.tar.gz
+cd ffmpeg-6.0.1
+/configure --prefix=/usr/local \
+    --enable-gpl --enable-libass --enable-libfreetype \
+    --enable-libmp3lame --enable-libvorbis --enable-libx264 \
+    --enable-nonfree
+make -j$(nproc)
+sudo make install
+ffmpeg -version
 
 # pyAv 10.0.0 需要限制 cython<3.0
 # https://github.com/PyAV-Org/PyAV/issues/1140#issuecomment-1751466899
