@@ -2,10 +2,14 @@ trigger:
 - master
 
 variables:
-  tag: 'build-$(Build.BuildNumber)'
-  repository: 'docker.io/jing8956/azurlane-auto-script'
+  # tag: 'build-$(Build.BuildNumber)'
+  # repository: 'docker.io/jing8956/azurlane-auto-script'
+  # platform: linux/amd64,linux/arm64
+  # dockerfile: Dockerfile_py
+  tag: '3.7.17-slim-sid'
+  repository: docker.io/jing8956/python
   platform: linux/amd64,linux/arm64
-  dockerfile: Dockerfile
+  dockerfile: Dockerfile_py
 
 stages:
 - stage: BuildAndPush
