@@ -21,11 +21,23 @@ stages:
         command: 'login'
 
     - task: CmdLine@2
-      displayName: Docker Buildx
+      displayName: Docker Buildx create mybuilder
       inputs:
         script: |
           docker run --privileged --rm tonistiigi/binfmt --install all
           docker buildx create --name mybuilder --use
           docker buildx inspect --bootstrap
-          docker buildx build --platform linux/arm64 --output=type=docker -f Dockerfile_py -t arm64v8/python:3.7.17-slim-trixie .
-          docker buildx build --platform linux/arm64 --output=type=registry -t $(repository):$(tag) .
+
+    - task: CmdLine@2
+      displayName: Docker Buildx build arm64v8/python:3.7.17-slim-trixie 
+      inputs:
+        script: |
+          docker buildx build --platform linux/arm64 --output=type=docker \
+              -f Dockerfile_py -t arm64v8/python:3.7.17-slim-trixie .
+
+    - task: CmdLine@2
+      displayName: Docker Buildx build $(repository):$(tag)
+      inputs:
+        script: |
+          docker buildx build --platform linux/arm64 --output=type=registry \
+              -f Dockerfile -t $(repository):$(tag) .
