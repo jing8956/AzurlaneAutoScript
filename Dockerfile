@@ -12,22 +12,16 @@ apt-get install -y --no-install-recommends \
 git clone --depth 1 --branch v5.28.4 --single-branch --recurse-submodules \
     https://github.com/MaaAssistantArknights/MaaAssistantArknights.git
 
-mkdir /maa
-
 cd MaaAssistantArknights/src/maa-cli
 cargo build --release --locked --package maa-cli --features core_installer
-mv target/$CARGO_BUILD_TARGET/release/maa /maa/
 
-apt-get clean
-rm -rf /var/lib/apt/lists/*
+mkdir /maa-cli
+mv target/$CARGO_BUILD_TARGET/release/maa /maa-cli/
 EOF
 
-FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
+FROM --platform=$BUILDPLATFORM python:3.7.17-bookworm AS builder
 
-ENV TZ=Asia/Shanghai
-
-# 定义 AzurLaneAutoScript 目录
-WORKDIR /app/AzurLaneAutoScript
+WORKDIR /app
 
 RUN <<EOF
 #!/bin/bash
@@ -37,13 +31,15 @@ set -e
 # 更新软件并安装基础工具
 apt-get update
 apt-get install -y --no-install-recommends \
-	build-essential git pkg-config \
+	ca-certificates build-essential git pkg-config \
 	wget curl gnupg \
 	adb libgomp1 \
 	openssh-client
 
 # pyAV 10.0.0 需要限制 ffmpeg<=5
 apt-get install -y --no-install-recommends \
+    libavformat59 libavcodec59 libavdevice59 \
+    libavutil57 libswscale6 libswresample4 libavfilter8 \
     libavformat-dev libavcodec-dev libavdevice-dev \
     libavutil-dev libswscale-dev libswresample-dev libavfilter-dev
     
@@ -62,28 +58,36 @@ sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
 sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
 pip install --no-cache-dir -r /tmp/requirements_no_av.txt
+EOF
 
-# pip 清理
-rm -r ~/.cache
-rm -r /tmp/*
+FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
+
+ENV TZ=Asia/Shanghai
+
+RUN <<EOF
+#!/bin/bash
+
+set -e
+
+# https://github.com/LmeSzinc/AzurLaneAutoScript/blob/master/deploy/docker/Dockerfile
+apt-get install -y  --no-install-recommends \
+    git adb libgomp1 openssh-client
+git config --global --add safe.directory '*'
+
+# pyAV 10.0.0 需要 ffmpeg 5
+apt-get install -y --no-install-recommends \
+    libavformat59 libavcodec59 libavdevice59 \
+    libavutil57 libswscale6 libswresample4 libavfilter8
 
 # Apt-Get 清理
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 EOF
 
-COPY --link --from=maa-cli /maa/. /maa/
-RUN <<EOF
-#!/bin/bash
+COPY --link --from=maa-cli /maa/. /maa-cli/
+COPY --link --from=builder /usr/local /usr/local
+COPY --link --from=builder /app /app
 
-set -e
+WORKDIR /app
 
-# 安装 MaaCore 及资源
-/maa/maa install
-rm -r ~/.cache
-EOF
-
-# 准备容器启动脚本
-COPY --link --chmod=755 start_alas.sh /start_alas.sh
-
-CMD ["/bin/bash", "-c", "/start_alas.sh"]
+CMD ["python", "gui.py"]
