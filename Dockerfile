@@ -58,6 +58,9 @@ sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
 sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
 pip install --no-cache-dir -r /tmp/requirements_no_av.txt
+
+git clone clone --depth 1 --branch master --single-branch \
+    https://github.com/LmeSzinc/AzurLaneAutoScript
 EOF
 
 FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
@@ -88,7 +91,7 @@ EOF
 
 COPY --link --from=maa-cli /maa-cli/. /maa-cli/
 COPY --link --from=builder /usr/local /usr/local
-COPY --link --from=builder /app /app
+COPY --link --from=builder /app/AzurLaneAutoScript /app
 
 WORKDIR /app
 
