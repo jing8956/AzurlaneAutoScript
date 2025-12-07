@@ -108,7 +108,7 @@ else
     case "$REPO_SOURCE" in
         "custom")
             # Clone from custom repository
-            if git clone "$ALAS_REPO"; then
+            if git clone --single-branch --depth 1 "$ALAS_REPO"; then
                 echo "Successfully cloned from custom repository"
             else
                 echo "Error: Failed to clone from custom repository: $ALAS_REPO"
@@ -117,12 +117,12 @@ else
             ;;
         "domestic")
             # Clone from domestic mirror
-            if git clone git://git.lyoko.io/AzurLaneAutoScript; then
+            if git clone --single-branch --depth 1 git://git.lyoko.io/AzurLaneAutoScript; then
                 echo "Successfully cloned from domestic mirror"
             else
                 echo "Error: Failed to clone from domestic mirror, trying alternative method..."
                 # Alternative method: use HTTPS protocol
-                if git clone https://git.lyoko.io/AzurLaneAutoScript; then
+                if git clone --single-branch --depth 1 https://git.lyoko.io/AzurLaneAutoScript; then
                     echo "Successfully cloned using HTTPS protocol"
                 else
                     echo "Error: All domestic mirror clone methods failed"
@@ -132,7 +132,7 @@ else
             ;;
         "github")
             # Clone from GitHub
-            if git clone https://github.com/LmeSzinc/AzurLaneAutoScript; then
+            if git clone --single-branch --depth 1 https://github.com/LmeSzinc/AzurLaneAutoScript; then
                 echo "Successfully cloned from GitHub"
             else
                 echo "Error: Failed to clone from GitHub"

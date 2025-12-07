@@ -58,9 +58,6 @@ sed -i 's/^numpy.*$/numpy==1.19.5/' /tmp/requirements.txt
 sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
 pip install --no-cache-dir -r /tmp/requirements_no_av.txt
-
-git clone --depth 1 --branch master --single-branch \
-    https://github.com/LmeSzinc/AzurLaneAutoScript.git
 EOF
 
 FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
@@ -77,7 +74,7 @@ apt-get update
 
 # https://github.com/LmeSzinc/AzurLaneAutoScript/blob/master/deploy/docker/Dockerfile
 apt-get install -y  --no-install-recommends \
-    ca-certificates adb libgomp1 openssh-client
+    ca-certificates git adb libgomp1 openssh-client
 
 # pyAV 10.0.0 需要 ffmpeg 5
 apt-get install -y --no-install-recommends \
@@ -91,8 +88,6 @@ EOF
 
 COPY --link --from=maa-cli /maa-cli/. /maa-cli/
 COPY --link --from=builder /usr/local /usr/local
-COPY --link --from=builder /app/AzurLaneAutoScript /app
+COPY --link --chmod=755 /start_alas.sh /start_alas.sh
 
-WORKDIR /app
-
-CMD ["python", "gui.py"]
+CMD ["/bin/bash", "-c", "/start_alas.sh"]
