@@ -69,6 +69,8 @@ RUN <<EOF
 
 set -e
 
+apt-get update
+
 # https://github.com/LmeSzinc/AzurLaneAutoScript/blob/master/deploy/docker/Dockerfile
 apt-get install -y  --no-install-recommends \
     git adb libgomp1 openssh-client
