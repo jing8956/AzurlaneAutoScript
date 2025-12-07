@@ -81,6 +81,9 @@ apt-get install -y --no-install-recommends \
     libavformat59 libavcodec59 libavdevice59 \
     libavutil57 libswscale6 libswresample4 libavfilter8
 
+# start_alas.sh 需要 curl
+apt-get install -y --no-install-recommends curl
+
 # Apt-Get 清理
 apt-get clean
 rm -rf /var/lib/apt/lists/*
