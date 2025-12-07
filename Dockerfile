@@ -59,7 +59,7 @@ sed -i 's/^scipy.*$/scipy==1.7.3/' /tmp/requirements.txt
 grep -v '^av==' /tmp/requirements.txt > /tmp/requirements_no_av.txt
 pip install --no-cache-dir -r /tmp/requirements_no_av.txt
 
-git clone clone --depth 1 --branch master --single-branch \
+git clone --depth 1 --branch master --single-branch \
     https://github.com/LmeSzinc/AzurLaneAutoScript.git
 EOF
 
