@@ -73,7 +73,7 @@ apt-get update
 
 # https://github.com/LmeSzinc/AzurLaneAutoScript/blob/master/deploy/docker/Dockerfile
 apt-get install -y  --no-install-recommends \
-    git adb libgomp1 openssh-client
+    ca-certificates git adb libgomp1 openssh-client
 git config --global --add safe.directory '*'
 
 # pyAV 10.0.0 需要 ffmpeg 5
@@ -86,7 +86,7 @@ apt-get clean
 rm -rf /var/lib/apt/lists/*
 EOF
 
-COPY --link --from=maa-cli /maa/. /maa-cli/
+COPY --link --from=maa-cli /maa-cli/. /maa-cli/
 COPY --link --from=builder /usr/local /usr/local
 COPY --link --from=builder /app /app
 
