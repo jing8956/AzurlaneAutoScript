@@ -66,6 +66,7 @@ EOF
 FROM --platform=$BUILDPLATFORM python:3.7.17-slim-bookworm
 
 ENV TZ=Asia/Shanghai
+EXPOSE 22267
 
 RUN <<EOF
 #!/bin/bash
@@ -76,8 +77,7 @@ apt-get update
 
 # https://github.com/LmeSzinc/AzurLaneAutoScript/blob/master/deploy/docker/Dockerfile
 apt-get install -y  --no-install-recommends \
-    ca-certificates git adb libgomp1 openssh-client
-git config --global --add safe.directory '*'
+    ca-certificates adb libgomp1 openssh-client
 
 # pyAV 10.0.0 需要 ffmpeg 5
 apt-get install -y --no-install-recommends \
