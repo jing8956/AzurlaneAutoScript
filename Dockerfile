@@ -7,7 +7,7 @@ set -e
 
 apt-get update
 apt-get install -y --no-install-recommends \
-    git
+    git wget
 
 wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb \
     -O packages-microsoft-prod.deb
