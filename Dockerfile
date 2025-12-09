@@ -18,9 +18,9 @@ apt-get update
 apt-get install -y --no-install-recommends dotnet-sdk-10.0
 
 git clone --depth 1 --branch main --single-branch --recurse-submodules \
-    https://jing8956.visualstudio.com/CLI%20Proxy/_git/CLI%20Proxy%20Client
+    https://jing8956.visualstudio.com/CLI%20Proxy/_git/CLI%20Proxy%20Client src
 
-cd "CLI Proxy Client"
+cd src
 dotnet publish -c Release -o publish \
     -p:PublishReadyToRun=true
 
