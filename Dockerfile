@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-bookworm AS maa-cli
+FROM --platform=$BUILDPLATFORM debian:bookworm AS maa-cli
 
 RUN <<EOF
 #!/bin/bash
@@ -6,7 +6,15 @@ RUN <<EOF
 set -e
 
 apt-get update
-apt-get install -y --no-install-recommends git
+apt-get install -y --no-install-recommends \
+    git
+
+wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb \
+    -O packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+rm packages-microsoft-prod.deb
+
+apt-get install -y --no-install-recommends dotnet-sdk-10.0
 
 git clone --depth 1 --branch main --single-branch --recurse-submodules \
     https://jing8956.visualstudio.com/CLI%20Proxy/_git/CLI%20Proxy%20Client
