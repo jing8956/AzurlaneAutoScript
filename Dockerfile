@@ -14,6 +14,7 @@ wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb
 dpkg -i packages-microsoft-prod.deb
 rm packages-microsoft-prod.deb
 
+apt-get update
 apt-get install -y --no-install-recommends dotnet-sdk-10.0
 
 git clone --depth 1 --branch main --single-branch --recurse-submodules \
