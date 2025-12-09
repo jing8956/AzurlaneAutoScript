@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM rust:1.91.1-bookworm AS maa-cli
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-bookworm AS maa-cli
 
 RUN <<EOF
 #!/bin/bash
@@ -6,17 +6,17 @@ RUN <<EOF
 set -e
 
 apt-get update
-apt-get install -y --no-install-recommends \
-    git libssl-dev
+apt-get install -y --no-install-recommends git
 
-git clone --depth 1 --branch v5.28.4 --single-branch --recurse-submodules \
-    https://github.com/MaaAssistantArknights/MaaAssistantArknights.git
+git clone --depth 1 --branch main --single-branch --recurse-submodules \
+    https://jing8956.visualstudio.com/CLI%20Proxy/_git/CLI%20Proxy%20Client
 
-cd MaaAssistantArknights/src/maa-cli
-cargo build --release --locked --package maa-cli --features core_installer
+cd "CLI Proxy Client"
+dotnet publish -c Release -o publish \
+    -p:PublishReadyToRun=true
 
 mkdir /maa-cli
-mv target/$CARGO_BUILD_TARGET/release/maa /maa-cli/
+mv publish/CliProxy.Client /maa-cli/maa
 EOF
 
 FROM --platform=$BUILDPLATFORM python:3.7.17-bookworm AS builder
@@ -72,8 +72,12 @@ set -e
 
 apt-get update
 
+# https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian?tabs=dotnet10#12x
+apt-get install -y --no-install-recommends \
+    libc6 libgcc-s1 libgssapi-krb5-2 libicu72 libssl3 libstdc++6 zlib1g
+
 # https://github.com/LmeSzinc/AzurLaneAutoScript/blob/master/deploy/docker/Dockerfile
-apt-get install -y  --no-install-recommends \
+apt-get install -y --no-install-recommends \
     ca-certificates git adb libgomp1 openssh-client
 
 # pyAV 10.0.0 需要 ffmpeg 5
