@@ -83,7 +83,7 @@ apt-get update
 
 # https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian?tabs=dotnet10#12x
 apt-get install -y --no-install-recommends \
-    libc6 libgcc-s1 libgssapi-krb5-2 libicu72 libssl3 libstdc++6 zlib1g
+    libc6 libgcc1 libgssapi-krb5-2 libstdc++6 libssl3 libicu72
 
 # https://github.com/LmeSzinc/AzurLaneAutoScript/blob/master/deploy/docker/Dockerfile
 apt-get install -y --no-install-recommends \
