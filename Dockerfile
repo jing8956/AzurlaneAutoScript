@@ -7,7 +7,7 @@ set -e
 
 apt-get update
 apt-get install -y --no-install-recommends \
-    ca-certificates git wget
+    ca-certificates git wget build-essential
 
 wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb \
     -O packages-microsoft-prod.deb
