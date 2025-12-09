@@ -81,7 +81,7 @@ set -e
 
 apt-get update
 
-# https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian?tabs=dotnet10#12x
+# apt show dotnet-runtime-deps-10.0
 apt-get install -y --no-install-recommends \
     libc6 libgcc1 libgssapi-krb5-2 libstdc++6 libssl3 libicu72
 
