@@ -11,7 +11,7 @@ apt-get install -y --no-install-recommends \
 
 wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb \
     -O packages-microsoft-prod.deb
-sudo dpkg -i packages-microsoft-prod.deb
+dpkg -i packages-microsoft-prod.deb
 rm packages-microsoft-prod.deb
 
 apt-get install -y --no-install-recommends dotnet-sdk-10.0
